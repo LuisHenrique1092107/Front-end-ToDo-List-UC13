@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@theme{
+@theme {
   --color-background: #eceefc;
   --color-surface: #f5f6fe;
   --color-surface-raised: #fbfbff;
@@ -33,10 +33,11 @@
   --container-wide: 1200px;
 }
 
-@layer base{
-  body{
+@layer base {
+  body {
     @apply bg-background text-on-surface;
   }
+
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;
   }
