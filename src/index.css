@@ -1,68 +1,43 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@import "tailwindcss";
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+@theme{
+  --color-background: #eceefc;
+  --color-surface: #f5f6fe;
+  --color-surface-raised: #fbfbff;
+  --color-on-surface: #14123d;
+  --color-on-surface-muted: #5a5880;
+  --color-outline: #cfd2f0;
+  --color-primary: #094ae0;
+  --color-primary-pressed: #0d08e0;
+  --color-secundary: #098ee0;
+  --color-accent: #5309e0;
+  --color-success: #098ee0;
+  --color-danger: #9a09e0;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', ui-sans-serif, sans-serif;
+  --font-display: system-ui, ui-rounded, -apple-system, 'Segoe UI', ui-sans-serif, sans-serif;
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: 3rem;
+  --leading-tight: 1.25;
+  --leading-relaxed: 1.65;
+  --radius-sm: 16px;
+  --radius-md: 24px;
+  --radius-lg: 32px;
+  --shadow-sm: -4px -4px 8px rgba(255, 255, 255, 0.7), 4px 4px 8px rgba(13, 8, 224, 0.14);
+  --shadow-md: -8px -8px 16px rgba(255, 255, 255, 0.7), 8px 8px 16px rgba(13, 8, 224, 0.18);
+  --shadow-lg: -12px -12px 32px rgba(255, 255, 255, 0.6), 12px 12px 32px rgba(13, 8, 224, 0.18);
+  --shadow-pressed: inset -6px -6px 12px rgba(255, 255, 255, 0.5), inset 6px 6px 12px rgba(13, 8, 224, 0.16);
+  --container-narrow: 680px;
+  --container-wide: 1200px;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+@layer base{
+  body{
+    @apply bg-background text-on-surface;
   }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
   }
 }
