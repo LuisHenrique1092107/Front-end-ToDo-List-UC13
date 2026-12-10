@@ -10,7 +10,7 @@ function CadastroForm() {
     const [email, setEmail] = useState('')
     const [senha, setSenha] = useState('')
     const [confirmarSenha, setConfirmarSenha] = useState('')
-    const [aceitouTermos, setAceitouTermos] = useState(false)
+    const [aceiteTermos, setAceiteTermos] = useState(false)
     const [erro, setErro] = useState('')
     const [mensagem, setMensagem] = useState('')
 
@@ -43,16 +43,16 @@ function CadastroForm() {
             setErro('As senhas não conferem.')
             return
         }
-        if (!aceitouTermos) {
+        if (!aceiteTermos) {
             setErro('É preciso aceitar os termos de uso.')
             return
         }
 
-        setMensagem('Cadastro válido!')
+        setMensagem('Formulário válido!')
     }
 
     return (
-        <Card className="w-full max-w-[420px] flex flex-col gap-5">
+        <Card className="w-full max-w-[400px] flex flex-col gap-5">
             <h1 className="font-display font-bold text-xl text-center">Criar conta</h1>
             <form onSubmit={aoSubmeter} className="flex flex-col gap-4" noValidate>
                 <Input
@@ -80,7 +80,7 @@ function CadastroForm() {
                     id="senha"
                     name="senha"
                     type="password"
-                    placeholder="Mínimo de 6 caracteres"
+                    placeholder="••••••••"
                     autoComplete="new-password"
                     value={senha}
                     onChange={(event) => setSenha(event.target.value)}
@@ -90,21 +90,19 @@ function CadastroForm() {
                     id="confirmarSenha"
                     name="confirmarSenha"
                     type="password"
-                    placeholder="Digite a senha novamente"
+                    placeholder="••••••••"
                     autoComplete="new-password"
                     value={confirmarSenha}
                     onChange={(event) => setConfirmarSenha(event.target.value)}
                 />
-                <label htmlFor="termos" className="flex items-center gap-2 text-sm text-on-surface-muted">
+                <label className="flex items-start gap-2 text-sm text-on-surface-muted">
                     <input
-                        id="termos"
-                        name="termos"
                         type="checkbox"
-                        checked={aceitouTermos}
-                        onChange={(event) => setAceitouTermos(event.target.checked)}
-                        className="size-4 accent-primary"
+                        className="accent-primary w-4 h-4 shrink-0 mt-0.5"
+                        checked={aceiteTermos}
+                        onChange={(event) => setAceiteTermos(event.target.checked)}
                     />
-                    Aceito os termos de uso
+                    <span>Ao continuar, você aceita os termos de uso do ToDo List.</span>
                 </label>
                 {erro && (
                     <p role="alert" className="text-danger text-sm">
@@ -117,7 +115,7 @@ function CadastroForm() {
                     </p>
                 )}
                 <Button type="submit" variant="primary">
-                    Cadastrar
+                    Criar conta
                 </Button>
             </form>
             <p className="text-center text-sm text-on-surface-muted">
