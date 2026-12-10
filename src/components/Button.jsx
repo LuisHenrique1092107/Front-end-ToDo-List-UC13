@@ -15,10 +15,10 @@ const TAMANHOS = {
     lg: 'px-7 py-3.5 text-md',
 }
 
-function Button({ variant = 'primary', size = 'md', children, ...props }) {
+function Button({ variant = 'primary', size = 'md', children, className = '', ...props }) {
     return (
         <button
-            className={`inline-flex items-center justfify-center gap-2 font-display font-medium rounded-full
+            className={`inline-flex items-center justify-center gap-2 font-display font-medium rounded-full
                 cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed ${VARIANTES[variant]}
                 ${TAMANHOS[size]} ${className}`}
             {...props}
