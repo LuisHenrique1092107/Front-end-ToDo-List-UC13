@@ -4,13 +4,15 @@ import { Link } from 'react-router-dom'
 import { Button } from './Button'
 import { Card } from './Card'
 import { Input } from './Input'
+import { usuarioService } from '../services/usuarioService'
 
 function LoginForm() {
     const [email, setEmail] = useState('')
     const [senha, setSenha] = useState('')
     const [erro, setErro] = useState('')
     const [mensagem, setMensagem] = useState('')
-    function aoSubmeter(event) {
+    const [ enviando, setEnviando] = useState(false)
+    async function aoSubmeter(event) {
         event.preventDefault()
         setErro('')
         setMensagem('')
@@ -22,7 +24,19 @@ function LoginForm() {
             setErro('Informe sua senha.')
             return
         }
-        setMensagem('Formulário válido!')
+        setEnviando (true)
+        try {
+            const usuario = await usuarioService.verificarCredenciais(email, senha)
+            if (!usuario) {
+                setErro('E-mail ou senha incorretos.')
+                return
+            }
+            setMensagem(`Bem-vindo, ${usuario.nome}!`)
+        } catch (e) {
+            setErro(e.message)
+        } finally {
+            setEnviando(false)
+        }
     }
     return (
         <Card className="w-full max-w-[380px] flex flex-col gap-5">
@@ -55,8 +69,8 @@ function LoginForm() {
                         {mensagem}
                     </p>
                 )}
-                <Button type="submit" variant="primary">
-                    Entrar
+                <Button type="submit" variant="primary" disabled={enviando}>
+                    {enviando ? 'Entrando...' : 'Entrar'}
                 </Button>
             </form>
             <p className="text-center text-sm text-on-surface-muted">
