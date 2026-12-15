@@ -1,5 +1,6 @@
 import { BarChart3, CheckCircle2, Search, Target } from "lucide-react";
 import { Card } from "./Card";
+
 const FUNCIONALIDADES = [
   {
     icon: CheckCircle2,

@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-
 import { Button } from "./Button";
 import { Card } from "./Card";
 import { Input } from "./Input";
 import { TermosDeUsoModal } from "./TermosDeUsoModal";
+import { usuarioService } from '../services/usuarioService'
 
-function CadastroForm() {
+
+  function CadastroForm() {
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
@@ -16,16 +17,17 @@ function CadastroForm() {
   const [mensagem, setMensagem] = useState("");
   const [termosAbertos, setTermosAbertos] = useState(false);
 
-  function aoSubmeter(event) {
+  const [enviando, setEnviando] = useState(false)
+  async function aoSubmeter(event) {
+
     event.preventDefault();
     setErro("");
     setMensagem("");
-
-    if (!nome.trim()) {
+    if (!nome) {
       setErro("Informe seu nome.");
       return;
     }
-    if (!email.trim()) {
+    if (!email) {
       setErro("Informe seu e-mail.");
       return;
     }
@@ -49,10 +51,16 @@ function CadastroForm() {
       setErro("É preciso aceitar os termos de uso.");
       return;
     }
-
-    setMensagem("Formulário válido!");
+setEnviando(true)
+ try {
+ const novoUsuario = await usuarioService.criar({ nome, email, senha })
+ setMensagem(`Conta criada! Bem-vindo, ${novoUsuario.nome}!`)
+ } catch (e) {
+ setErro(e.message)
+ } finally {
+ setEnviando(false)
+ }
   }
-
   return (
     <Card className="w-full max-w-[400px] flex flex-col gap-5">
       <h1 className="font-display font-bold text-xl text-center">
@@ -62,8 +70,6 @@ function CadastroForm() {
         <Input
           label="Nome"
           id="nome"
-          name="nome"
-          type="text"
           placeholder="Seu nome"
           autoComplete="name"
           value={nome}
@@ -72,7 +78,6 @@ function CadastroForm() {
         <Input
           label="E-mail"
           id="email"
-          name="email"
           type="email"
           placeholder="voce@exemplo.com"
           autoComplete="email"
@@ -82,7 +87,6 @@ function CadastroForm() {
         <Input
           label="Senha"
           id="senha"
-          name="senha"
           type="password"
           placeholder="••••••••"
           autoComplete="new-password"
@@ -92,7 +96,6 @@ function CadastroForm() {
         <Input
           label="Confirmar senha"
           id="confirmarSenha"
-          name="confirmarSenha"
           type="password"
           placeholder="••••••••"
           autoComplete="new-password"
@@ -128,8 +131,8 @@ function CadastroForm() {
             {mensagem}
           </p>
         )}
-        <Button type="submit" variant="primary">
-          Criar conta
+        <Button type="submit" variant="primary" disabled={enviando}>
+ {enviando ? 'Criando conta...' : 'Criar conta'}
         </Button>
       </form>
       <p className="text-center text-sm text-on-surface-muted">
@@ -143,7 +146,7 @@ function CadastroForm() {
         onClose={() => setTermosAbertos(false)}
       />
     </Card>
-  );
+  )
 }
 
-export { CadastroForm };
+export { CadastroForm }
