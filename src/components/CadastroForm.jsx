@@ -1,65 +1,65 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import { Button } from "./Button";
-import { Card } from "./Card";
-import { Input } from "./Input";
-import { TermosDeUsoModal } from "./TermosDeUsoModal";
-import { usuarioService } from '../services/usuarioService'
+import { useState } from "react"
+import { Link, useNavigate } from "react-router-dom"
+import { Button } from "./Button"
+import { Card } from "./Card"
+import { Input } from "./Input"
+import { TermosDeUsoModal } from "./TermosDeUsoModal"
+import { useAuth } from '../context/AuthContext'
 
 
-  function CadastroForm() {
-  const [nome, setNome] = useState("");
-  const [email, setEmail] = useState("");
-  const [senha, setSenha] = useState("");
-  const [confirmarSenha, setConfirmarSenha] = useState("");
-  const [aceiteTermos, setAceiteTermos] = useState(false);
-  const [erro, setErro] = useState("");
-  const [mensagem, setMensagem] = useState("");
-  const [termosAbertos, setTermosAbertos] = useState(false);
+function CadastroForm() {
+  const navigate = useNavigate()
+  const { cadastrar } = useAuth()
+  const [nome, setNome] = useState("")
+  const [email, setEmail] = useState("")
+  const [senha, setSenha] = useState("")
+  const [confirmarSenha, setConfirmarSenha] = useState("")
+  const [aceiteTermos, setAceiteTermos] = useState(false)
+  const [erro, setErro] = useState("")
+  const [termosAbertos, setTermosAbertos] = useState(false)
 
   const [enviando, setEnviando] = useState(false)
   async function aoSubmeter(event) {
 
-    event.preventDefault();
-    setErro("");
-    setMensagem("");
+    event.preventDefault()
+    setErro("")
     if (!nome) {
-      setErro("Informe seu nome.");
-      return;
+      setErro("Informe seu nome.")
+      return
     }
     if (!email) {
-      setErro("Informe seu e-mail.");
-      return;
+      setErro("Informe seu e-mail.")
+      return
     }
     if (!senha) {
-      setErro("Informe sua senha.");
-      return;
+      setErro("Informe sua senha.")
+      return
     }
     if (senha.length < 6) {
-      setErro("A senha precisa ter pelo menos 6 caracteres.");
-      return;
+      setErro("A senha precisa ter pelo menos 6 caracteres.")
+      return
     }
     if (!confirmarSenha) {
-      setErro("Confirme sua senha.");
+      setErro("Confirme sua senha.")
       return;
     }
     if (senha !== confirmarSenha) {
-      setErro("As senhas não conferem.");
+      setErro("As senhas não conferem.")
       return;
     }
     if (!aceiteTermos) {
       setErro("É preciso aceitar os termos de uso.");
       return;
     }
-setEnviando(true)
- try {
- const novoUsuario = await usuarioService.criar({ nome, email, senha })
- setMensagem(`Conta criada! Bem-vindo, ${novoUsuario.nome}!`)
- } catch (e) {
- setErro(e.message)
- } finally {
- setEnviando(false)
- }
+    setEnviando(true)
+    try {
+    await cadastrar({ nome, email, senha })
+    navigate('/dashboard')
+    } catch (e) {
+      setErro(e.message)
+    } finally {
+      setEnviando(false)
+    }
   }
   return (
     <Card className="w-full max-w-[400px] flex flex-col gap-5">
@@ -126,13 +126,8 @@ setEnviando(true)
             {erro}
           </p>
         )}
-        {mensagem && (
-          <p role="status" className="text-on-surface text-sm font-semibold">
-            {mensagem}
-          </p>
-        )}
         <Button type="submit" variant="primary" disabled={enviando}>
- {enviando ? 'Criando conta...' : 'Criar conta'}
+          {enviando ? 'Criando conta...' : 'Criar conta'}
         </Button>
       </form>
       <p className="text-center text-sm text-on-surface-muted">
