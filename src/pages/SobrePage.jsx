@@ -1,5 +1,5 @@
-import { CheckSquare, Component, Lock, Palette, Route, Zap, } from "lucide-react";
-import { Card } from "../components/Card";
+import { CheckSquare, Component, Lock, Palette, Route, Zap, } from "lucide-react"
+import { Card } from "../components/Card"
 
 const CONCEITOS = [
   {
@@ -58,7 +58,7 @@ function SobrePage() {
         </p>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {CONCEITOS.map(({ icon, titulo, descricao }) => {
-            const Icon = icon;
+            const Icon = icon
             return (
               <div key={titulo} className="bg-surface rounded-md p-4">
                 <span
@@ -90,4 +90,4 @@ text-primary mb-2"
   )
 }
 
-export { SobrePage };
+export { SobrePage }

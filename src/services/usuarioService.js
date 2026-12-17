@@ -27,7 +27,7 @@ async function verificarCredenciais(email, senha) {
   return usuario ?? null
 }
 async function criar(dados) {
-  await delay(400);
+  await delay(400)
   const usuarios = getAll()
   if (
     usuarios.some(
@@ -41,7 +41,7 @@ async function criar(dados) {
     id: generateId("usuario"),
     criadoEm: new Date().toISOString(),
   }
-  writeCollection(COLECAO, [...usuarios, novoUsuario]);
+  writeCollection(COLECAO, [...usuarios, novoUsuario])
   return novoUsuario
 }
 const usuarioService = {

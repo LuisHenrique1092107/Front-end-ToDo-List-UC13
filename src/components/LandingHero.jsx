@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router-dom"
 
 function LandingHero() {
   return (
@@ -34,6 +34,6 @@ active:translate-y-0.5"
         </a>
       </div>
     </section>
-  );
+  )
 }
-export { LandingHero };
+export { LandingHero }

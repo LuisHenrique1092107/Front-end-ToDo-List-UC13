@@ -1,12 +1,12 @@
-const CHAVE_SESSAO = "todolist:sessao";
+const CHAVE_SESSAO = "todolist:sessao"
 function lerUsuarioIdPersistido() {
-  return localStorage.getItem(CHAVE_SESSAO);
+  return localStorage.getItem(CHAVE_SESSAO)
 }
 function persistirUsuarioId(usuarioId) {
   if (usuarioId) {
-    localStorage.setItem(CHAVE_SESSAO, usuarioId);
+    localStorage.setItem(CHAVE_SESSAO, usuarioId)
   } else {
-    localStorage.removeItem(CHAVE_SESSAO);
+    localStorage.removeItem(CHAVE_SESSAO)
   }
 }
-export { lerUsuarioIdPersistido, persistirUsuarioId };
+export { lerUsuarioIdPersistido, persistirUsuarioId }

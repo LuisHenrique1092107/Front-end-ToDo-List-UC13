@@ -1,8 +1,8 @@
-import { LandingBenefits } from "../components/LandingBenefits";
-import { LandingCTA } from "../components/LandingCTA";
-import { LandingFeatures } from "../components/LandingFeatures";
-import { LandingFooter } from "../components/LandingFooter";
-import { LandingHero } from "../components/LandingHero";
+import { LandingBenefits } from "../components/LandingBenefits"
+import { LandingCTA } from "../components/LandingCTA"
+import { LandingFeatures } from "../components/LandingFeatures"
+import { LandingFooter } from "../components/LandingFooter"
+import { LandingHero } from "../components/LandingHero"
 
 function LandingPage() {
   return (
@@ -15,4 +15,4 @@ function LandingPage() {
     </>
   )
 }
-export { LandingPage };
+export { LandingPage }

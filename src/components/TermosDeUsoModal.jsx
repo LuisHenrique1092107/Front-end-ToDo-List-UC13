@@ -1,6 +1,6 @@
-import { Modal } from "./Modal";
+import { Modal } from "./Modal"
 
-const TITULO_SECAO = "font-display font-semibold text-base text-on-surface mb-2";
+const TITULO_SECAO = "font-display font-semibold text-base text-on-surface mb-2"
 
 function TermosDeUsoModal({ open, onClose }) {
   return (
@@ -54,6 +54,6 @@ function TermosDeUsoModal({ open, onClose }) {
         </p>
       </div>
     </Modal>
-  );
+  )
 }
-export { TermosDeUsoModal };
+export { TermosDeUsoModal }

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router-dom"
 
 function LandingCTA() {
   return (
@@ -15,6 +15,6 @@ active:shadow-pressed active:translate-y-0.5"
         Começar agora — é grátis
       </Link>
     </section>
-  );
+  )
 }
-export { LandingCTA };
+export { LandingCTA }

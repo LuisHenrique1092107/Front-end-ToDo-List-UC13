@@ -53,6 +53,6 @@ border-outline text-on-surface cursor-pointer hover:bg-outline"
       </div>
     </div>,
     document.body,
-  );
+  )
 }
-export { Modal };
+export { Modal }

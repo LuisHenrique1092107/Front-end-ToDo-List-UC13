@@ -1,5 +1,5 @@
-import { BarChart3, CheckCircle2, Search, Target } from "lucide-react";
-import { Card } from "./Card";
+import { BarChart3, CheckCircle2, Search, Target } from "lucide-react"
+import { Card } from "./Card"
 
 const FUNCIONALIDADES = [
   {
@@ -26,7 +26,7 @@ const FUNCIONALIDADES = [
     descricao:
       "Veja num relance quantas tarefas estão pendentes, concluídas e atrasadas.",
   },
-];
+]
 function LandingFeatures() {
   return (
     <section id="funcionalidades" className="max-w-wide mx-auto px-4 py-12">
@@ -35,7 +35,7 @@ function LandingFeatures() {
       </h2>
       <div className="flex flex-col gap-4 md:grid md:grid-cols-2 lg:grid-cols-4">
         {FUNCIONALIDADES.map(({ icon, titulo, descricao }) => {
-          const Icon = icon;
+          const Icon = icon
           return (
             <Card key={titulo} className="flex flex-col gap-2">
               <span
@@ -50,10 +50,10 @@ text-primary"
                 {descricao}
               </p>
             </Card>
-          );
+          )
         })}
       </div>
     </section>
-  );
+  )
 }
-export { LandingFeatures };
+export { LandingFeatures }

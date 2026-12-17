@@ -41,15 +41,15 @@ function CadastroForm() {
     }
     if (!confirmarSenha) {
       setErro("Confirme sua senha.")
-      return;
+      return
     }
     if (senha !== confirmarSenha) {
       setErro("As senhas não conferem.")
-      return;
+      return
     }
     if (!aceiteTermos) {
-      setErro("É preciso aceitar os termos de uso.");
-      return;
+      setErro("É preciso aceitar os termos de uso.")
+      return
     }
     setEnviando(true)
     try {

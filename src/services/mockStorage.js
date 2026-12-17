@@ -4,11 +4,11 @@ function chaveDe(colecao) {
   return `${PREFIXO}${colecao}`
 }
 function readCollection(colecao, fixture) {
-  const chave = chaveDe(colecao);
+  const chave = chaveDe(colecao)
   const bruto = localStorage.getItem(chave)
   if (bruto === null) {
     const semeada = [...fixture]
-    localStorage.setItem(chave, JSON.stringify(semeada));
+    localStorage.setItem(chave, JSON.stringify(semeada))
     return semeada
   }
   return JSON.parse(bruto)

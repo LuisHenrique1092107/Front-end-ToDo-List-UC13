@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router-dom"
 function LandingFooter() {
   return (
     <footer className="flex flex-col items-center gap-3 text-center px-4 py-8 border-t border-outline">
@@ -27,6 +27,6 @@ function LandingFooter() {
         Desenvolvido por Jeremias O Nunes — projeto de estudo em React.
       </p>
     </footer>
-  );
+  )
 }
-export { LandingFooter };
+export { LandingFooter }

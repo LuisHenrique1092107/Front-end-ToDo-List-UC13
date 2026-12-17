@@ -1,11 +1,11 @@
-import { Check } from "lucide-react";
-import { Card } from "./Card";
+import { Check } from "lucide-react"
+import { Card } from "./Card"
 const BENEFICIOS = [
   "Nunca mais esqueça um prazo importante",
   "Foque primeiro no que tem prioridade alta",
   "Veja sua produtividade evoluir com dados reais",
   "Simples desde o primeiro uso, sem curva de aprendizado",
-];
+]
 function LandingBenefits() {
   return (
     <section className="max-w-narrow mx-auto px-4 py-8">
@@ -31,6 +31,6 @@ function LandingBenefits() {
         </ul>
       </Card>
     </section>
-  );
+  )
 }
-export { LandingBenefits };
+export { LandingBenefits }
