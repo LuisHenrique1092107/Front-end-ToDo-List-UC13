@@ -1,37 +1,90 @@
+
 @import "tailwindcss";
 
 @theme {
-  --color-background: #eceefc;
-  --color-surface: #f5f6fe;
-  --color-surface-raised: #fbfbff;
-  --color-on-surface: #14123d;
-  --color-on-surface-muted: #5a5880;
-  --color-outline: #cfd2f0;
-  --color-primary: #094ae0;
-  --color-primary-pressed: #0d08e0;
-  --color-secondary: #098ee0;
-  --color-accent: #5309e0;
-  --color-success: #098ee0;
-  --color-danger: #9a09e0;
+  /* ========================================
+     CORES DE FUNDO E SUPERFÍCIES
+  ======================================== */
+
+  --color-background: #EFF4FA;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #FFFFFF;
+
+  /* ========================================
+     CORES DE TEXTO
+  ======================================== */
+
+  --color-on-surface: #102A43;
+  --color-on-surface-muted: #486581;
+
+  /* ========================================
+     BORDAS E CONTORNOS
+  ======================================== */
+
+  --color-outline: #829AB1;
+
+  /* ========================================
+     CORES PRINCIPAIS
+  ======================================== */
+
+  --color-primary: #125EAA;
+  --color-primary-pressed: #0B477F;
+
+  --color-secondary: #486581;
+  --color-accent: #087E8B;
+
+  /* ========================================
+     CORES DE STATUS
+  ======================================== */
+
+  --color-success: #166534;
+  --color-danger: #B42318;
+
+  /* ========================================
+     TIPOGRAFIA
+  ======================================== */
+
   --font-sans: system-ui, -apple-system, 'Segoe UI', ui-sans-serif, sans-serif;
   --font-display: system-ui, ui-rounded, -apple-system, 'Segoe UI', ui-sans-serif, sans-serif;
+
   --text-md: 1.125rem;
   --text-lg: 1.375rem;
   --text-xl: 1.75rem;
   --text-2xl: 2.25rem;
   --text-3xl: 3rem;
+
   --leading-tight: 1.25;
   --leading-relaxed: 1.65;
+
+  /* ========================================
+     BORDAS ARREDONDADAS
+  ======================================== */
+
   --radius-sm: 16px;
   --radius-md: 24px;
   --radius-lg: 32px;
-  --shadow-sm: -4px -4px 8px rgba(255, 255, 255, 0.7), 4px 4px 8px rgba(13, 8, 224, 0.14);
-  --shadow-md: -8px -8px 16px rgba(255, 255, 255, 0.7), 8px 8px 16px rgba(13, 8, 224, 0.18);
-  --shadow-lg: -12px -12px 32px rgba(255, 255, 255, 0.6), 12px 12px 32px rgba(13, 8, 224, 0.18);
-  --shadow-pressed: inset -6px -6px 12px rgba(255, 255, 255, 0.5), inset 6px 6px 12px rgba(13, 8, 224, 0.16);
+
+  /* ========================================
+     SOMBRAS
+  ======================================== */
+
+  --shadow-sm: 0 2px 8px rgba(16, 42, 67, 0.08);
+  --shadow-md: 0 6px 16px rgba(16, 42, 67, 0.12);
+  --shadow-lg: 0 12px 28px rgba(16, 42, 67, 0.16);
+
+  --shadow-pressed: inset 0 2px 5px rgba(16, 42, 67, 0.14);
+
+  /* ========================================
+     DIMENSÕES DOS CONTAINERS
+  ======================================== */
+
   --container-narrow: 680px;
   --container-wide: 1200px;
 }
+
+/* ========================================
+   ESTILOS BASE
+======================================== */
 
 @layer base {
   body {
